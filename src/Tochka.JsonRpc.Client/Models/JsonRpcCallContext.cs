@@ -36,6 +36,9 @@ public sealed class JsonRpcCallContext : IJsonRpcCallContext
     public List<IResponse>? BatchResponse { get; private set; }
 
     /// <inheritdoc />
+    public string? RawBody { get; private set; }
+
+    /// <inheritdoc />
     public IError? Error { get; private set; }
 
     /// <inheritdoc />
@@ -177,6 +180,14 @@ public sealed class JsonRpcCallContext : IJsonRpcCallContext
     public IJsonRpcCallContext WithError(UntypedErrorResponse untypedErrorResponse)
     {
         Error = untypedErrorResponse.Error;
+
+        return this;
+    }
+
+    /// <inheritdoc />
+    public IJsonRpcCallContext WithRawBody(string? rawBody)
+    {
+        RawBody = rawBody;
 
         return this;
     }

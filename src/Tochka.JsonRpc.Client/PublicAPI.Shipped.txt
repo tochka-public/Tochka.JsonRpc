@@ -220,3 +220,7 @@ Tochka.JsonRpc.Client.JsonRpcClientBase.SendRequest<TResponse>(string! requestUr
 Tochka.JsonRpc.Client.JsonRpcClientBase.SendRequest<TResponse>(string! requestUrl, Tochka.JsonRpc.Common.Models.Request.Request! request, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Tochka.JsonRpc.Client.Models.SingleResult.ISingleJsonRpcResult<TResponse>!>!
 Tochka.JsonRpc.Client.JsonRpcClientBase.SendRequest<TResponse>(Tochka.JsonRpc.Common.Models.Id.IRpcId! id, string! method, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Tochka.JsonRpc.Client.Models.SingleResult.ISingleJsonRpcResult<TResponse>!>!
 Tochka.JsonRpc.Client.JsonRpcClientBase.SendRequest<TResponse>(Tochka.JsonRpc.Common.Models.Request.Request! request, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Tochka.JsonRpc.Client.Models.SingleResult.ISingleJsonRpcResult<TResponse>!>!
+Tochka.JsonRpc.Client.Models.IJsonRpcCallContext.RawBody.get -> string?
+Tochka.JsonRpc.Client.Models.IJsonRpcCallContext.WithRawBody(string? rawBody) -> Tochka.JsonRpc.Client.Models.IJsonRpcCallContext!
+Tochka.JsonRpc.Client.Models.JsonRpcCallContext.RawBody.get -> string?
+Tochka.JsonRpc.Client.Models.JsonRpcCallContext.WithRawBody(string? rawBody) -> Tochka.JsonRpc.Client.Models.IJsonRpcCallContext!
