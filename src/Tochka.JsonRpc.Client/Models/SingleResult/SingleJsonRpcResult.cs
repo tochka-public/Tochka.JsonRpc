@@ -63,7 +63,15 @@ public class SingleJsonRpcResult<TResponse> : ISingleJsonRpcResult<TResponse>
     }
 
     /// <inheritdoc />
-    public TResponse? GetResponseOrThrow() => Advanced.GetResponseOrThrow<TResponse>();
+    public TResponse? GetResponseOrThrow()
+    {
+        if (Response is UntypedResponse { Result: null } && typeof(TResponse).IsValueType && Nullable.GetUnderlyingType(typeof(TResponse)) == null)
+        {
+            throw new JsonRpcException($"Expected successful response with [{typeof(TResponse).Name}] params, got null result", Context);
+        }
+
+        return Advanced.GetResponseOrThrow<TResponse>();
+    }
 
     /// <inheritdoc />
     public TResponse? AsResponse() => Advanced.AsResponse<TResponse>();
