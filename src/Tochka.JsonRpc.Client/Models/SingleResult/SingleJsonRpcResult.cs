@@ -67,7 +67,7 @@ public class SingleJsonRpcResult<TResponse> : ISingleJsonRpcResult<TResponse>
     {
         if (Response is UntypedResponse { Result: null } && typeof(TResponse).IsValueType && Nullable.GetUnderlyingType(typeof(TResponse)) == null)
         {
-            throw new JsonRpcException($"Expected successful response with [{typeof(TResponse).Name}] params, got null result", Context);
+            throw new JsonRpcException($"Response has null result, but expected [{typeof(TResponse).Name}] which is a non-nullable value type", Context);
         }
 
         return Advanced.GetResponseOrThrow<TResponse>();
