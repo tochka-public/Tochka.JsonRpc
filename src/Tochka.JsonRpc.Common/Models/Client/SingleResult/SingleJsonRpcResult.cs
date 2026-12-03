@@ -18,7 +18,7 @@ public sealed class SingleJsonRpcResult : SingleJsonRpcResult<object>,
     public TResponse? GetResponseOrThrow<TResponse>() => Advanced.GetResponseOrThrow<TResponse>();
 
     /// <inheritdoc />
-    public TResponse? AsResponse<TResponse>() => Advanced.GetResponseOrDefault<TResponse>();
+    public TResponse? GetResponseOrDefault<TResponse>() => Advanced.GetResponseOrDefault<TResponse>();
 }
 
 /// <inheritdoc />
@@ -66,7 +66,7 @@ public class SingleJsonRpcResult<TResponse> : ISingleJsonRpcResult<TResponse>
     public TResponse? GetResponseOrThrow() => Advanced.GetResponseOrThrow<TResponse>();
 
     /// <inheritdoc />
-    public TResponse? AsResponse() => Advanced.GetResponseOrDefault<TResponse>();
+    public TResponse? GetResponseOrDefault() => Advanced.GetResponseOrDefault<TResponse>();
 
     /// <inheritdoc />
     public bool HasError() => Response is UntypedErrorResponse;

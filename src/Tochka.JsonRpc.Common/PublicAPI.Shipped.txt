@@ -212,7 +212,6 @@ Tochka.JsonRpc.Common.Models.Client.BatchResult.BatchJsonRpcResult.GetResponseOr
 Tochka.JsonRpc.Common.Models.Client.BatchResult.BatchJsonRpcResult<TResponse>
 Tochka.JsonRpc.Common.Models.Client.BatchResult.BatchJsonRpcResult<TResponse>.Advanced.get -> Tochka.JsonRpc.Common.Models.Client.BatchResult.IBatchJsonRpcResultAdvanced!
 Tochka.JsonRpc.Common.Models.Client.BatchResult.BatchJsonRpcResult<TResponse>.Advanced.init -> void
-Tochka.JsonRpc.Common.Models.Client.BatchResult.BatchJsonRpcResult<TResponse>.AsResponse(Tochka.JsonRpc.Common.Models.Id.IRpcId! id) -> TResponse?
 Tochka.JsonRpc.Common.Models.Client.BatchResult.BatchJsonRpcResult<TResponse>.BatchJsonRpcResult(Tochka.JsonRpc.Common.Models.Client.IJsonRpcCallContext! context, System.Text.Json.JsonSerializerOptions! headersJsonSerializerOptions, System.Text.Json.JsonSerializerOptions! dataJsonSerializerOptions) -> void
 Tochka.JsonRpc.Common.Models.Client.BatchResult.BatchJsonRpcResult<TResponse>.GetResponseOrThrow(Tochka.JsonRpc.Common.Models.Id.IRpcId! id) -> TResponse?
 Tochka.JsonRpc.Common.Models.Client.BatchResult.BatchJsonRpcResult<TResponse>.HasError(Tochka.JsonRpc.Common.Models.Id.IRpcId! id) -> bool
@@ -232,7 +231,6 @@ Tochka.JsonRpc.Common.Models.Client.BatchResult.IBatchJsonRpcResult.HasError(Toc
 Tochka.JsonRpc.Common.Models.Client.BatchResult.IBatchJsonRpcResult<TResponse>
 Tochka.JsonRpc.Common.Models.Client.BatchResult.IBatchJsonRpcResult<TResponse>.Advanced.get -> Tochka.JsonRpc.Common.Models.Client.BatchResult.IBatchJsonRpcResultAdvanced!
 Tochka.JsonRpc.Common.Models.Client.BatchResult.IBatchJsonRpcResult<TResponse>.Advanced.init -> void
-Tochka.JsonRpc.Common.Models.Client.BatchResult.IBatchJsonRpcResult<TResponse>.AsResponse(Tochka.JsonRpc.Common.Models.Id.IRpcId! id) -> TResponse?
 Tochka.JsonRpc.Common.Models.Client.BatchResult.IBatchJsonRpcResult<TResponse>.GetResponseOrThrow(Tochka.JsonRpc.Common.Models.Id.IRpcId! id) -> TResponse?
 Tochka.JsonRpc.Common.Models.Client.BatchResult.IBatchJsonRpcResult<TResponse>.HasError(Tochka.JsonRpc.Common.Models.Id.IRpcId! id) -> bool
 Tochka.JsonRpc.Common.Models.Client.BatchResult.IBatchJsonRpcResultAdvanced
@@ -284,13 +282,11 @@ Tochka.JsonRpc.Common.Models.Client.JsonRpcException.JsonRpcException(string! me
 Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResult
 Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResult.Advanced.get -> Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResultAdvanced!
 Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResult.Advanced.init -> void
-Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResult.AsResponse<TResponse>() -> TResponse?
 Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResult.GetResponseOrThrow<TResponse>() -> TResponse?
 Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResult.HasError() -> bool
 Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResult<TResponse>
 Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResult<TResponse>.Advanced.get -> Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResultAdvanced!
 Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResult<TResponse>.Advanced.init -> void
-Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResult<TResponse>.AsResponse() -> TResponse?
 Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResult<TResponse>.GetResponseOrThrow() -> TResponse?
 Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResult<TResponse>.HasError() -> bool
 Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResultAdvanced
@@ -300,13 +296,11 @@ Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResultAdvanced.As
 Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResultAdvanced.GetResponseOrDefault<TResponse>() -> TResponse?
 Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResultAdvanced.GetResponseOrThrow<TResponse>() -> TResponse?
 Tochka.JsonRpc.Common.Models.Client.SingleResult.SingleJsonRpcResult
-Tochka.JsonRpc.Common.Models.Client.SingleResult.SingleJsonRpcResult.AsResponse<TResponse>() -> TResponse?
 Tochka.JsonRpc.Common.Models.Client.SingleResult.SingleJsonRpcResult.GetResponseOrThrow<TResponse>() -> TResponse?
 Tochka.JsonRpc.Common.Models.Client.SingleResult.SingleJsonRpcResult.SingleJsonRpcResult(Tochka.JsonRpc.Common.Models.Client.IJsonRpcCallContext! context, System.Text.Json.JsonSerializerOptions! headersJsonSerializerOptions, System.Text.Json.JsonSerializerOptions! dataJsonSerializerOptions) -> void
 Tochka.JsonRpc.Common.Models.Client.SingleResult.SingleJsonRpcResult<TResponse>
 Tochka.JsonRpc.Common.Models.Client.SingleResult.SingleJsonRpcResult<TResponse>.Advanced.get -> Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResultAdvanced!
 Tochka.JsonRpc.Common.Models.Client.SingleResult.SingleJsonRpcResult<TResponse>.Advanced.init -> void
-Tochka.JsonRpc.Common.Models.Client.SingleResult.SingleJsonRpcResult<TResponse>.AsResponse() -> TResponse?
 Tochka.JsonRpc.Common.Models.Client.SingleResult.SingleJsonRpcResult<TResponse>.GetResponseOrThrow() -> TResponse?
 Tochka.JsonRpc.Common.Models.Client.SingleResult.SingleJsonRpcResult<TResponse>.HasError() -> bool
 Tochka.JsonRpc.Common.Models.Client.SingleResult.SingleJsonRpcResult<TResponse>.SingleJsonRpcResult(Tochka.JsonRpc.Common.Models.Client.IJsonRpcCallContext! context, System.Text.Json.JsonSerializerOptions! headersJsonSerializerOptions, System.Text.Json.JsonSerializerOptions! dataJsonSerializerOptions) -> void
@@ -322,3 +316,9 @@ Tochka.JsonRpc.Common.Services.IJsonRpcIdGenerator.GenerateId() -> Tochka.JsonRp
 Tochka.JsonRpc.Common.Services.JsonRpcIdGenerator
 Tochka.JsonRpc.Common.Services.JsonRpcIdGenerator.GenerateId() -> Tochka.JsonRpc.Common.Models.Id.IRpcId!
 Tochka.JsonRpc.Common.Services.JsonRpcIdGenerator.JsonRpcIdGenerator() -> void
+Tochka.JsonRpc.Common.Models.Client.BatchResult.BatchJsonRpcResult<TResponse>.GetResponseOrDefault(Tochka.JsonRpc.Common.Models.Id.IRpcId! id) -> TResponse?
+Tochka.JsonRpc.Common.Models.Client.BatchResult.IBatchJsonRpcResult<TResponse>.GetResponseOrDefault(Tochka.JsonRpc.Common.Models.Id.IRpcId! id) -> TResponse?
+Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResult.GetResponseOrDefault<TResponse>() -> TResponse?
+Tochka.JsonRpc.Common.Models.Client.SingleResult.ISingleJsonRpcResult<TResponse>.GetResponseOrDefault() -> TResponse?
+Tochka.JsonRpc.Common.Models.Client.SingleResult.SingleJsonRpcResult.GetResponseOrDefault<TResponse>() -> TResponse?
+Tochka.JsonRpc.Common.Models.Client.SingleResult.SingleJsonRpcResult<TResponse>.GetResponseOrDefault() -> TResponse?

@@ -61,7 +61,7 @@ public interface IBatchJsonRpcResult<out TResponse>
     /// </summary>
     /// <param name="id">Response id</param>
     /// <returns>Result or null if no response with given id or response has error</returns>
-    TResponse? AsResponse(IRpcId id);
+    TResponse? GetResponseOrDefault(IRpcId id);
 
     /// <summary>
     /// Check if response has error

@@ -105,49 +105,49 @@ public class SingleJsonRpcResultTests
     }
 
     [Test]
-    public void AsResponse_ResultNotNull_ReturnDeserializedResult()
+    public void GetResponseOrDefault_ResultNotNull_ReturnDeserializedResult()
     {
         callContextMock.Setup(static c => c.SingleResponse)
             .Returns(new UntypedResponse(new NullRpcId(), JsonDocument.Parse(TestData.PlainRequiredSnakeCaseJson)));
         Initialize();
 
-        var result = singleJsonRpcResult.AsResponse<TestData>();
+        var result = singleJsonRpcResult.GetResponseOrDefault<TestData>();
 
         result.Should().BeEquivalentTo(TestData.Plain);
     }
 
     [Test]
-    public void AsResponse_NoResponse_ReturnNull()
+    public void GetResponseOrDefault_NoResponse_ReturnNull()
     {
         callContextMock.Setup(static c => c.SingleResponse)
             .Returns((IResponse?) null);
         Initialize();
 
-        var result = singleJsonRpcResult.AsResponse<TestData>();
+        var result = singleJsonRpcResult.GetResponseOrDefault<TestData>();
 
         result.Should().BeNull();
     }
 
     [Test]
-    public void AsResponse_ResultIsNull_ReturnNull()
+    public void GetResponseOrDefault_ResultIsNull_ReturnNull()
     {
         callContextMock.Setup(static c => c.SingleResponse)
             .Returns(new UntypedResponse(new NullRpcId(), null));
         Initialize();
 
-        var result = singleJsonRpcResult.AsResponse<TestData>();
+        var result = singleJsonRpcResult.GetResponseOrDefault<TestData>();
 
         result.Should().BeNull();
     }
 
     [Test]
-    public void AsResponse_ErrorResponse_ReturnNull()
+    public void GetResponseOrDefault_ErrorResponse_ReturnNull()
     {
         callContextMock.Setup(static c => c.SingleResponse)
             .Returns(new UntypedErrorResponse(new NullRpcId(), new Error<JsonDocument>(1, "message", null)));
         Initialize();
 
-        var result = singleJsonRpcResult.AsResponse<TestData>();
+        var result = singleJsonRpcResult.GetResponseOrDefault<TestData>();
 
         result.Should().BeNull();
     }

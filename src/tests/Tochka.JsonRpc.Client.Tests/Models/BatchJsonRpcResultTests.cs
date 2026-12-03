@@ -150,7 +150,7 @@ public class BatchJsonRpcResultTests
     }
 
     [Test]
-    public void AsResponse_ResultNotNull_ReturnDeserializedResult()
+    public void GetResponseOrDefault_ResultNotNull_ReturnDeserializedResult()
     {
         var responses = new List<IResponse>
         {
@@ -166,7 +166,7 @@ public class BatchJsonRpcResultTests
     }
 
     [Test]
-    public void AsResponse_NoResponse_ReturnNull()
+    public void GetResponseOrDefault_NoResponse_ReturnNull()
     {
         var responses = new List<IResponse>();
         callContextMock.Setup(static c => c.BatchResponse)
@@ -179,7 +179,7 @@ public class BatchJsonRpcResultTests
     }
 
     [Test]
-    public void AsResponse_ResultIsNull_ReturnNull()
+    public void GetResponseOrDefault_ResultIsNull_ReturnNull()
     {
         var responses = new List<IResponse>
         {
@@ -195,7 +195,7 @@ public class BatchJsonRpcResultTests
     }
 
     [Test]
-    public void AsResponse_ErrorResponse_ReturnNull()
+    public void GetResponseOrDefault_ErrorResponse_ReturnNull()
     {
         var responses = new List<IResponse>
         {
@@ -211,7 +211,7 @@ public class BatchJsonRpcResultTests
     }
 
     [Test]
-    public void AsResponse_WorksForAnyId()
+    public void GetResponseOrDefault_WorksForAnyId()
     {
         var stringIdResult = 1;
         var intIdResult = 2;

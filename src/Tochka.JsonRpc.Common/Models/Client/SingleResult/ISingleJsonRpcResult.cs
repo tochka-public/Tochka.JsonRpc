@@ -23,7 +23,7 @@ public interface ISingleJsonRpcResult
     /// </summary>
     /// <typeparam name="TResponse">Type to deserialize result to</typeparam>
     /// <returns>Result or null if response has error</returns>
-    TResponse? AsResponse<TResponse>();
+    TResponse? GetResponseOrDefault<TResponse>();
 
     /// <summary>
     /// Check if response has error
@@ -53,7 +53,7 @@ public interface ISingleJsonRpcResult<out TResponse>
     /// Get deserialized to typed response result
     /// </summary>
     /// <returns>Result or null if response has error</returns>
-    TResponse? AsResponse();
+    TResponse? GetResponseOrDefault();
 
     /// <summary>
     /// Check if response has error
