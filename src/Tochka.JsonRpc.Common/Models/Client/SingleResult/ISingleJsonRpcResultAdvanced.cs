@@ -1,7 +1,7 @@
 ﻿using System.Text.Json;
 using Tochka.JsonRpc.Common.Models.Response.Errors;
 
-namespace Tochka.JsonRpc.Client.Models.SingleResult;
+namespace Tochka.JsonRpc.Common.Models.Client.SingleResult;
 
 /// <summary>
 /// Advanced data for complex work with single Result of JSON-RPC request
@@ -20,7 +20,7 @@ public interface ISingleJsonRpcResultAdvanced
     /// </summary>
     /// <typeparam name="TResponse">Type to deserialize result to</typeparam>
     /// <returns>Result or null if response has error</returns>
-    TResponse? AsResponse<TResponse>();
+    TResponse? GetResponseOrDefault<TResponse>();
 
     /// <summary>
     /// Get error without deserializing data

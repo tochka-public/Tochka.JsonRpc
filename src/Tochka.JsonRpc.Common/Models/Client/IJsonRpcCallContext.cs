@@ -4,7 +4,7 @@ using Tochka.JsonRpc.Common.Models.Response;
 using Tochka.JsonRpc.Common.Models.Response.Errors;
 using Tochka.JsonRpc.Common.Models.Response.Untyped;
 
-namespace Tochka.JsonRpc.Client.Models;
+namespace Tochka.JsonRpc.Common.Models.Client;
 
 /// <summary>
 /// Context with all information about request and response
@@ -55,7 +55,7 @@ public interface IJsonRpcCallContext
     /// <summary>
     /// Raw response body
     /// </summary>
-    public string? RawBody { get; }
+    string? RawBody { get; }
 
     /// <summary>
     /// Set request URL

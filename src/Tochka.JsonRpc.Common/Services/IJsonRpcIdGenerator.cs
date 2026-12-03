@@ -1,6 +1,6 @@
 ﻿using Tochka.JsonRpc.Common.Models.Id;
 
-namespace Tochka.JsonRpc.Client.Services;
+namespace Tochka.JsonRpc.Common.Services;
 
 /// <summary>
 /// Service to generate id for JSON-RPC requests

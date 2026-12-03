@@ -1,4 +1,4 @@
-﻿namespace Tochka.JsonRpc.Client.Models.SingleResult;
+﻿namespace Tochka.JsonRpc.Common.Models.Client.SingleResult;
 
 /// <summary>
 /// Result of single JSON-RPC request

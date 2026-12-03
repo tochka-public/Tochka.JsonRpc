@@ -1,6 +1,6 @@
 ﻿using FluentAssertions;
 using NUnit.Framework;
-using Tochka.JsonRpc.Client.Services;
+using Tochka.JsonRpc.Common.Services;
 
 namespace Tochka.JsonRpc.Client.Tests.Services;
 

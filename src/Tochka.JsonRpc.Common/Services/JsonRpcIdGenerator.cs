@@ -1,6 +1,6 @@
 ﻿using Tochka.JsonRpc.Common.Models.Id;
 
-namespace Tochka.JsonRpc.Client.Services;
+namespace Tochka.JsonRpc.Common.Services;
 
 /// <inheritdoc />
 public sealed class JsonRpcIdGenerator : IJsonRpcIdGenerator

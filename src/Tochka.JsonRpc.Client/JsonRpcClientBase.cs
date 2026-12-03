@@ -2,15 +2,15 @@
 using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
-using Tochka.JsonRpc.Client.Models;
-using Tochka.JsonRpc.Client.Models.BatchResult;
-using Tochka.JsonRpc.Client.Models.SingleResult;
-using Tochka.JsonRpc.Client.Services;
 using Tochka.JsonRpc.Common;
+using Tochka.JsonRpc.Common.Models.Client;
+using Tochka.JsonRpc.Common.Models.Client.BatchResult;
+using Tochka.JsonRpc.Common.Models.Client.SingleResult;
 using Tochka.JsonRpc.Common.Models.Id;
 using Tochka.JsonRpc.Common.Models.Request;
 using Tochka.JsonRpc.Common.Models.Request.Untyped;
 using Tochka.JsonRpc.Common.Models.Response.Wrappers;
+using Tochka.JsonRpc.Common.Services;
 
 namespace Tochka.JsonRpc.Client;
 

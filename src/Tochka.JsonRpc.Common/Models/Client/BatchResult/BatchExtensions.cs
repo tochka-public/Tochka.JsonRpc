@@ -2,7 +2,7 @@
 using Tochka.JsonRpc.Common.Models.Id;
 using Tochka.JsonRpc.Common.Models.Response;
 
-namespace Tochka.JsonRpc.Client.Models.BatchResult;
+namespace Tochka.JsonRpc.Common.Models.Client.BatchResult;
 
 /// <summary>
 /// Extensions for batch JSON-RPC responses

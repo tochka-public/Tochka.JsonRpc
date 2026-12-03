@@ -1,12 +1,11 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
-using Tochka.JsonRpc.Common;
 using Tochka.JsonRpc.Common.Models.Id;
 using Tochka.JsonRpc.Common.Models.Response;
 using Tochka.JsonRpc.Common.Models.Response.Errors;
 using Tochka.JsonRpc.Common.Models.Response.Untyped;
 
-namespace Tochka.JsonRpc.Client.Models.BatchResult;
+namespace Tochka.JsonRpc.Common.Models.Client.BatchResult;
 
 /// <inheritdoc />
 public class BatchJsonRpcResultAdvanced : IBatchJsonRpcResultAdvanced
@@ -35,6 +34,7 @@ public class BatchJsonRpcResultAdvanced : IBatchJsonRpcResultAdvanced
 
         return response switch
         {
+            UntypedResponse { Result: null } when typeof(TResponse).IsValueType && Nullable.GetUnderlyingType(typeof(TResponse)) == null => throw new JsonRpcException($"Response with id [{id}] has null result, but expected [{typeof(TResponse).Name}] which is a non-nullable value type", context),
             UntypedResponse { Result: null } => default,
             UntypedResponse untypedResponse => untypedResponse.Result.Deserialize<TResponse>(dataJsonSerializerOptions),
             UntypedErrorResponse untypedErrorResponse => throw new JsonRpcException($"Expected successful response with id [{id}] and [{typeof(TResponse).Name}] params, got error", context.WithError(untypedErrorResponse)),
@@ -43,7 +43,7 @@ public class BatchJsonRpcResultAdvanced : IBatchJsonRpcResultAdvanced
     }
 
     /// <inheritdoc />
-    public TResponse? AsResponse<TResponse>(IRpcId id)
+    public TResponse? GetResponseOrDefault<TResponse>(IRpcId id)
     {
         responses.TryGetResponse(id, out var response);
         return response switch

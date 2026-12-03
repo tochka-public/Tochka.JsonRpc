@@ -2,7 +2,7 @@
 using Tochka.JsonRpc.Common.Models.Response;
 using Tochka.JsonRpc.Common.Models.Response.Untyped;
 
-namespace Tochka.JsonRpc.Client.Models.SingleResult;
+namespace Tochka.JsonRpc.Common.Models.Client.SingleResult;
 
 /// <inheritdoc cref="ISingleJsonRpcResult" />
 public sealed class SingleJsonRpcResult : SingleJsonRpcResult<object>,
@@ -18,7 +18,7 @@ public sealed class SingleJsonRpcResult : SingleJsonRpcResult<object>,
     public TResponse? GetResponseOrThrow<TResponse>() => Advanced.GetResponseOrThrow<TResponse>();
 
     /// <inheritdoc />
-    public TResponse? AsResponse<TResponse>() => Advanced.AsResponse<TResponse>();
+    public TResponse? AsResponse<TResponse>() => Advanced.GetResponseOrDefault<TResponse>();
 }
 
 /// <inheritdoc />
@@ -63,18 +63,10 @@ public class SingleJsonRpcResult<TResponse> : ISingleJsonRpcResult<TResponse>
     }
 
     /// <inheritdoc />
-    public TResponse? GetResponseOrThrow()
-    {
-        if (Response is UntypedResponse { Result: null } && typeof(TResponse).IsValueType && Nullable.GetUnderlyingType(typeof(TResponse)) == null)
-        {
-            throw new JsonRpcException($"Response has null result, but expected [{typeof(TResponse).Name}] which is a non-nullable value type", Context);
-        }
-
-        return Advanced.GetResponseOrThrow<TResponse>();
-    }
+    public TResponse? GetResponseOrThrow() => Advanced.GetResponseOrThrow<TResponse>();
 
     /// <inheritdoc />
-    public TResponse? AsResponse() => Advanced.AsResponse<TResponse>();
+    public TResponse? AsResponse() => Advanced.GetResponseOrDefault<TResponse>();
 
     /// <inheritdoc />
     public bool HasError() => Response is UntypedErrorResponse;

@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 
-namespace Tochka.JsonRpc.Client.Models;
+namespace Tochka.JsonRpc.Common.Models.Client;
 
 /// <inheritdoc />
 /// <summary>

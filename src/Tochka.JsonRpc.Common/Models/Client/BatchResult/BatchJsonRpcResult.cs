@@ -4,7 +4,7 @@ using Tochka.JsonRpc.Common.Models.Id;
 using Tochka.JsonRpc.Common.Models.Response;
 using Tochka.JsonRpc.Common.Models.Response.Untyped;
 
-namespace Tochka.JsonRpc.Client.Models.BatchResult;
+namespace Tochka.JsonRpc.Common.Models.Client.BatchResult;
 
 /// <inheritdoc cref="IBatchJsonRpcResult" />
 public sealed class BatchJsonRpcResult : BatchJsonRpcResult<object>,
@@ -20,7 +20,7 @@ public sealed class BatchJsonRpcResult : BatchJsonRpcResult<object>,
     public TResponse? GetResponseOrThrow<TResponse>(IRpcId id) => Advanced.GetResponseOrThrow<TResponse>(id);
 
     /// <inheritdoc />
-    public TResponse? AsResponse<TResponse>(IRpcId id) => Advanced.AsResponse<TResponse>(id);
+    public TResponse? GetResponseOrDefault<TResponse>(IRpcId id) => Advanced.GetResponseOrDefault<TResponse>(id);
 }
 
 /// <inheritdoc />
@@ -68,7 +68,7 @@ public class BatchJsonRpcResult<TResponse> : IBatchJsonRpcResult<TResponse>
     public TResponse? GetResponseOrThrow(IRpcId id) => Advanced.GetResponseOrThrow<TResponse>(id);
 
     /// <inheritdoc />
-    public TResponse? AsResponse(IRpcId id) => Advanced.AsResponse<TResponse>(id);
+    public TResponse? AsResponse(IRpcId id) => Advanced.GetResponseOrDefault<TResponse>(id);
 
     /// <inheritdoc />
     public bool HasError(IRpcId id)

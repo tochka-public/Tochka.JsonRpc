@@ -1,11 +1,10 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
-using Tochka.JsonRpc.Common;
 using Tochka.JsonRpc.Common.Models.Response;
 using Tochka.JsonRpc.Common.Models.Response.Errors;
 using Tochka.JsonRpc.Common.Models.Response.Untyped;
 
-namespace Tochka.JsonRpc.Client.Models.SingleResult;
+namespace Tochka.JsonRpc.Common.Models.Client.SingleResult;
 
 /// <inheritdoc />
 public class SingleJsonSingleJsonRpcResultAdvanced : ISingleJsonRpcResultAdvanced
@@ -28,6 +27,7 @@ public class SingleJsonSingleJsonRpcResultAdvanced : ISingleJsonRpcResultAdvance
     public TResponse? GetResponseOrThrow<TResponse>() => response switch
     {
         null => throw new JsonRpcException($"Expected successful response with [{typeof(TResponse).Name}] params, got nothing", context),
+        UntypedResponse { Result: null } when typeof(TResponse).IsValueType && Nullable.GetUnderlyingType(typeof(TResponse)) == null => throw new JsonRpcException($"Response has null result, but expected [{typeof(TResponse).Name}] which is a non-nullable value type", context),
         UntypedResponse { Result: null } => default,
         UntypedResponse untypedResponse => untypedResponse.Result.Deserialize<TResponse>(dataJsonSerializerOptions),
         UntypedErrorResponse untypedErrorResponse => throw new JsonRpcException($"Expected successful response with [{typeof(TResponse).Name}] params, got error", context.WithError(untypedErrorResponse)),
@@ -35,7 +35,7 @@ public class SingleJsonSingleJsonRpcResultAdvanced : ISingleJsonRpcResultAdvance
     };
 
     /// <inheritdoc />
-    public TResponse? AsResponse<TResponse>() => response switch
+    public TResponse? GetResponseOrDefault<TResponse>() => response switch
     {
         UntypedResponse { Result: not null } untypedResponse => untypedResponse.Result.Deserialize<TResponse>(dataJsonSerializerOptions),
         _ => default

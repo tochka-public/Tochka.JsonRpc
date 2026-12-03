@@ -1,6 +1,6 @@
 ﻿using Tochka.JsonRpc.Common.Models.Id;
 
-namespace Tochka.JsonRpc.Client.Models.BatchResult;
+namespace Tochka.JsonRpc.Common.Models.Client.BatchResult;
 
 /// <summary>
 /// Result of batch JSON-RPC request
@@ -27,7 +27,7 @@ public interface IBatchJsonRpcResult
     /// <param name="id">Response id</param>
     /// <typeparam name="TResponse">Type to deserialize result to</typeparam>
     /// <returns>Result or null if no response with given id or response has error</returns>
-    TResponse? AsResponse<TResponse>(IRpcId id);
+    TResponse? GetResponseOrDefault<TResponse>(IRpcId id);
 
     /// <summary>
     /// Check if response has error
