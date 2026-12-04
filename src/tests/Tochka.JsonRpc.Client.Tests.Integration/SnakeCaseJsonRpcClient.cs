@@ -3,8 +3,8 @@ using System.Net.Http;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Moq;
-using Tochka.JsonRpc.Client.Services;
 using Tochka.JsonRpc.Common;
+using Tochka.JsonRpc.Common.Services;
 
 namespace Tochka.JsonRpc.Client.Tests.Integration;
 

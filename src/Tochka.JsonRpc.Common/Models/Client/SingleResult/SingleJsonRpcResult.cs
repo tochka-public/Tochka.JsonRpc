@@ -2,7 +2,7 @@
 using Tochka.JsonRpc.Common.Models.Response;
 using Tochka.JsonRpc.Common.Models.Response.Untyped;
 
-namespace Tochka.JsonRpc.Client.Models.SingleResult;
+namespace Tochka.JsonRpc.Common.Models.Client.SingleResult;
 
 /// <inheritdoc cref="ISingleJsonRpcResult" />
 public sealed class SingleJsonRpcResult : SingleJsonRpcResult<object>,
@@ -18,7 +18,7 @@ public sealed class SingleJsonRpcResult : SingleJsonRpcResult<object>,
     public TResponse? GetResponseOrThrow<TResponse>() => Advanced.GetResponseOrThrow<TResponse>();
 
     /// <inheritdoc />
-    public TResponse? AsResponse<TResponse>() => Advanced.AsResponse<TResponse>();
+    public TResponse? GetResponseOrDefault<TResponse>() => Advanced.GetResponseOrDefault<TResponse>();
 }
 
 /// <inheritdoc />
@@ -66,7 +66,7 @@ public class SingleJsonRpcResult<TResponse> : ISingleJsonRpcResult<TResponse>
     public TResponse? GetResponseOrThrow() => Advanced.GetResponseOrThrow<TResponse>();
 
     /// <inheritdoc />
-    public TResponse? AsResponse() => Advanced.AsResponse<TResponse>();
+    public TResponse? GetResponseOrDefault() => Advanced.GetResponseOrDefault<TResponse>();
 
     /// <inheritdoc />
     public bool HasError() => Response is UntypedErrorResponse;

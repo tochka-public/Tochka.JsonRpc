@@ -1,8 +1,8 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
-using Tochka.JsonRpc.Client.Models;
-using Tochka.JsonRpc.Client.Models.BatchResult;
-using Tochka.JsonRpc.Client.Models.SingleResult;
+using Tochka.JsonRpc.Common.Models.Client;
+using Tochka.JsonRpc.Common.Models.Client.BatchResult;
+using Tochka.JsonRpc.Common.Models.Client.SingleResult;
 using Tochka.JsonRpc.Common.Models.Id;
 using Tochka.JsonRpc.Common.Models.Request;
 

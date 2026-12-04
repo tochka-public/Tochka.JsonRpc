@@ -2,14 +2,13 @@
 using System.Globalization;
 using System.Net;
 using System.Text;
-using Tochka.JsonRpc.Common;
 using Tochka.JsonRpc.Common.Models.Id;
 using Tochka.JsonRpc.Common.Models.Request.Untyped;
 using Tochka.JsonRpc.Common.Models.Response;
 using Tochka.JsonRpc.Common.Models.Response.Errors;
 using Tochka.JsonRpc.Common.Models.Response.Untyped;
 
-namespace Tochka.JsonRpc.Client.Models;
+namespace Tochka.JsonRpc.Common.Models.Client;
 
 /// <inheritdoc />
 public sealed class JsonRpcCallContext : IJsonRpcCallContext
@@ -34,6 +33,9 @@ public sealed class JsonRpcCallContext : IJsonRpcCallContext
 
     /// <inheritdoc />
     public List<IResponse>? BatchResponse { get; private set; }
+
+    /// <inheritdoc />
+    public string? RawBody { get; private set; }
 
     /// <inheritdoc />
     public IError? Error { get; private set; }
@@ -177,6 +179,14 @@ public sealed class JsonRpcCallContext : IJsonRpcCallContext
     public IJsonRpcCallContext WithError(UntypedErrorResponse untypedErrorResponse)
     {
         Error = untypedErrorResponse.Error;
+
+        return this;
+    }
+
+    /// <inheritdoc />
+    public IJsonRpcCallContext WithRawBody(string? rawBody)
+    {
+        RawBody = rawBody;
 
         return this;
     }

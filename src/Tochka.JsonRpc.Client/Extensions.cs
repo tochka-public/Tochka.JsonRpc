@@ -1,8 +1,7 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Tochka.JsonRpc.Client.HttpMessageHandlers;
-using Tochka.JsonRpc.Client.Services;
+using Tochka.JsonRpc.Common.Services;
 
 namespace Tochka.JsonRpc.Client;
 
@@ -35,7 +34,6 @@ public static class Extensions
         where TClient : class, IJsonRpcClient
         where TImplementation : JsonRpcClientBase, TClient
     {
-        services.TryAddTransient<JsonRpcRequestLoggingHandler>();
         services.TryAddSingleton<IJsonRpcIdGenerator, JsonRpcIdGenerator>();
         var builder = services.AddHttpClient<TClient, TImplementation>(configureClient);
         return builder;
@@ -60,16 +58,8 @@ public static class Extensions
     public static IHttpClientBuilder AddJsonRpcClient<TClient>(this IServiceCollection services, Action<IServiceProvider, HttpClient> configureClient)
         where TClient : JsonRpcClientBase
     {
-        services.TryAddTransient<JsonRpcRequestLoggingHandler>();
         services.TryAddSingleton<IJsonRpcIdGenerator, JsonRpcIdGenerator>();
         var builder = services.AddHttpClient<TClient>(configureClient);
         return builder;
     }
-
-    /// <summary>
-    /// Register handler to log outgoing requests
-    /// </summary>
-    [ExcludeFromCodeCoverage(Justification = "it's almost impossible to test AddHttpMessageHandler")]
-    public static IHttpClientBuilder WithJsonRpcRequestLogging(this IHttpClientBuilder httpClientBuilder) =>
-        httpClientBuilder.AddHttpMessageHandler<JsonRpcRequestLoggingHandler>();
 }

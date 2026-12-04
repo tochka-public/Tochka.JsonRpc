@@ -4,7 +4,7 @@ using Tochka.JsonRpc.Common.Models.Response;
 using Tochka.JsonRpc.Common.Models.Response.Errors;
 using Tochka.JsonRpc.Common.Models.Response.Untyped;
 
-namespace Tochka.JsonRpc.Client.Models;
+namespace Tochka.JsonRpc.Common.Models.Client;
 
 /// <summary>
 /// Context with all information about request and response
@@ -53,6 +53,11 @@ public interface IJsonRpcCallContext
     List<IResponse>? BatchResponse { get; }
 
     /// <summary>
+    /// Raw response body
+    /// </summary>
+    string? RawBody { get; }
+
+    /// <summary>
     /// Set request URL
     /// </summary>
     IJsonRpcCallContext WithRequestUrl(string? requestUrl);
@@ -88,4 +93,9 @@ public interface IJsonRpcCallContext
     /// <param name="untypedErrorResponse"></param>
     /// <returns></returns>
     IJsonRpcCallContext WithError(UntypedErrorResponse untypedErrorResponse);
+
+    /// <summary>
+    /// Set raw response body
+    /// </summary>
+    IJsonRpcCallContext WithRawBody(string? rawBody);
 }

@@ -1,6 +1,6 @@
 ﻿using System.Net.Http;
 using Microsoft.Extensions.Logging;
-using Tochka.JsonRpc.Client.Services;
+using Tochka.JsonRpc.Common.Services;
 
 namespace Tochka.JsonRpc.Client.Tests.TestHelpers;
 

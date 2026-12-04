@@ -6,9 +6,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
-using Tochka.JsonRpc.Client.HttpMessageHandlers;
-using Tochka.JsonRpc.Client.Services;
 using Tochka.JsonRpc.Client.Tests.TestHelpers;
+using Tochka.JsonRpc.Common.Services;
 
 namespace Tochka.JsonRpc.Client.Tests;
 
@@ -26,7 +25,6 @@ public class ExtensionsTests
         result.Remove((typeof(IHttpClientFactory), ServiceLifetime.Singleton)).Should().BeTrue();
         result.Remove((typeof(IJsonRpcIdGenerator), ServiceLifetime.Singleton)).Should().BeTrue();
         result.Remove((typeof(ITestJsonRpcClient), ServiceLifetime.Transient)).Should().BeTrue();
-        result.Remove((typeof(JsonRpcRequestLoggingHandler), ServiceLifetime.Transient)).Should().BeTrue();
     }
 
     [Test]
@@ -76,7 +74,6 @@ public class ExtensionsTests
         result.Remove((typeof(IHttpClientFactory), ServiceLifetime.Singleton)).Should().BeTrue();
         result.Remove((typeof(IJsonRpcIdGenerator), ServiceLifetime.Singleton)).Should().BeTrue();
         result.Remove((typeof(TestJsonRpcClient), ServiceLifetime.Transient)).Should().BeTrue();
-        result.Remove((typeof(JsonRpcRequestLoggingHandler), ServiceLifetime.Transient)).Should().BeTrue();
     }
 
     [Test]

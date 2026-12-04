@@ -5,9 +5,9 @@ using System.Text.Json;
 using FluentAssertions;
 using Moq;
 using NUnit.Framework;
-using Tochka.JsonRpc.Client.Models;
-using Tochka.JsonRpc.Client.Models.BatchResult;
 using Tochka.JsonRpc.Common;
+using Tochka.JsonRpc.Common.Models.Client;
+using Tochka.JsonRpc.Common.Models.Client.BatchResult;
 using Tochka.JsonRpc.Common.Models.Id;
 using Tochka.JsonRpc.Common.Models.Response;
 using Tochka.JsonRpc.Common.Models.Response.Errors;
@@ -150,7 +150,7 @@ public class BatchJsonRpcResultTests
     }
 
     [Test]
-    public void AsResponse_ResultNotNull_ReturnDeserializedResult()
+    public void GetResponseOrDefault_ResultNotNull_ReturnDeserializedResult()
     {
         var responses = new List<IResponse>
         {
@@ -160,26 +160,26 @@ public class BatchJsonRpcResultTests
             .Returns(responses);
         Initialize();
 
-        var result = batchJsonRpcResult.AsResponse<TestData>(new StringRpcId(StringId));
+        var result = batchJsonRpcResult.GetResponseOrDefault<TestData>(new StringRpcId(StringId));
 
         result.Should().BeEquivalentTo(TestData.Plain);
     }
 
     [Test]
-    public void AsResponse_NoResponse_ReturnNull()
+    public void GetResponseOrDefault_NoResponse_ReturnNull()
     {
         var responses = new List<IResponse>();
         callContextMock.Setup(static c => c.BatchResponse)
             .Returns(responses);
         Initialize();
 
-        var result = batchJsonRpcResult.AsResponse<TestData>(new StringRpcId(StringId));
+        var result = batchJsonRpcResult.GetResponseOrDefault<TestData>(new StringRpcId(StringId));
 
         result.Should().BeNull();
     }
 
     [Test]
-    public void AsResponse_ResultIsNull_ReturnNull()
+    public void GetResponseOrDefault_ResultIsNull_ReturnNull()
     {
         var responses = new List<IResponse>
         {
@@ -189,13 +189,13 @@ public class BatchJsonRpcResultTests
             .Returns(responses);
         Initialize();
 
-        var result = batchJsonRpcResult.AsResponse<TestData>(new StringRpcId(StringId));
+        var result = batchJsonRpcResult.GetResponseOrDefault<TestData>(new StringRpcId(StringId));
 
         result.Should().BeNull();
     }
 
     [Test]
-    public void AsResponse_ErrorResponse_ReturnNull()
+    public void GetResponseOrDefault_ErrorResponse_ReturnNull()
     {
         var responses = new List<IResponse>
         {
@@ -205,13 +205,13 @@ public class BatchJsonRpcResultTests
             .Returns(responses);
         Initialize();
 
-        var result = batchJsonRpcResult.AsResponse<TestData>(new StringRpcId(StringId));
+        var result = batchJsonRpcResult.GetResponseOrDefault<TestData>(new StringRpcId(StringId));
 
         result.Should().BeNull();
     }
 
     [Test]
-    public void AsResponse_WorksForAnyId()
+    public void GetResponseOrDefault_WorksForAnyId()
     {
         var stringIdResult = 1;
         var intIdResult = 2;
@@ -228,10 +228,10 @@ public class BatchJsonRpcResultTests
             .Returns(responses);
         Initialize();
 
-        batchJsonRpcResult.AsResponse<int>(new StringRpcId(StringId)).Should().Be(stringIdResult);
-        batchJsonRpcResult.AsResponse<int>(new NumberRpcId(IntId)).Should().Be(intIdResult);
-        batchJsonRpcResult.AsResponse<double>(new FloatNumberRpcId(FloatId)).Should().Be(floatIdResult);
-        batchJsonRpcResult.AsResponse<int>(new NullRpcId()).Should().Be(nullIdResult);
+        batchJsonRpcResult.GetResponseOrDefault<int>(new StringRpcId(StringId)).Should().Be(stringIdResult);
+        batchJsonRpcResult.GetResponseOrDefault<int>(new NumberRpcId(IntId)).Should().Be(intIdResult);
+        batchJsonRpcResult.GetResponseOrDefault<double>(new FloatNumberRpcId(FloatId)).Should().Be(floatIdResult);
+        batchJsonRpcResult.GetResponseOrDefault<int>(new NullRpcId()).Should().Be(nullIdResult);
     }
 
     [Test]
